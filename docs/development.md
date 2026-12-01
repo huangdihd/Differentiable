@@ -39,6 +39,19 @@ requires repository Actions secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_
 must be scoped to Account → Cloudflare Pages → Edit. Neither the token nor generated `dist/` belongs
 in Git.
 
+For player feedback, configure the repository Actions variable `TRIAGE_URL` with the public
+service base URL and the Actions secret `TRIAGE_DEPLOY_TOKEN` for deployment notifications.
+The build receives `VITE_TRIAGE_URL` from that variable; no token is included in the browser build.
+Notifications are skipped if either setting is missing, and notification failures do not fail deployment.
+For local development, set `VITE_TRIAGE_URL` in an untracked `.env.local` file.
+
+The non-UI client in `src/feedback-report.ts` exposes `buildReportPayload`, returning
+`{ payload, saveDropped }`, and `submitReport(payload)`, returning a discriminated `ReportResult`.
+Pass the current backend and optionally a level/GPU description; saves are attached only with
+`includeSave: true`, and dropped above a 480 KiB UTF-8 JSON budget. Validate a nonempty description
+in the UI and inform the player when `saveDropped` is true. Submission has a 15-second deadline.
+Successful reports are recorded locally as `{ id, submittedAt }` (ISO timestamp), keeping the latest 20.
+
 To release an approved `main` commit without committing generated assets:
 
 ```sh

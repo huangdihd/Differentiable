@@ -281,12 +281,16 @@ export default function App() {
   const progress = (p: Progress) => setSave((s) => ({ ...s, progress: p }));
   const entry = level && entryFor(level);
   const exportRawProgress = () => {
-    const payload = collectProgressSaveExport(undefined, progressLoadError);
+    const payload = collectProgressSaveExport(undefined, progressLoadError, {
+      commit: __BUILD_SHA__,
+    });
     downloadProgressSaveExport(payload, progressSaveExportFilename());
   };
   const copyRawProgress = async () => {
     try {
-      const payload = collectProgressSaveExport(undefined, progressLoadError);
+      const payload = collectProgressSaveExport(undefined, progressLoadError, {
+        commit: __BUILD_SHA__,
+      });
       await navigator.clipboard.writeText(serializeProgressSaveExport(payload));
       setSaveExportNotice('copied');
     } catch {
