@@ -1020,6 +1020,55 @@ input[type='range'] {
   line-height: 1.55;
   color: var(--text);
 }
+
+/* In-game problem report: same modal shell; the build line doubles as the visible build id. */
+.report-dialog {
+  width: min(520px, calc(100vw - 32px));
+}
+.report-dialog .report-hint {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.report-text {
+  display: block;
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.report-check {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-start;
+  margin: var(--s3) 0 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+.report-check input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+.report-check small {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--faint);
+}
+.report-meta {
+  margin: var(--s3) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--faint);
+}
+.report-error {
+  margin: var(--s3) 0 0;
+}
+.report-done {
+  margin: 8px 0 6px;
+  color: var(--good);
+}
+.report-dialog .modal-actions {
+  margin-top: var(--s4);
+}
 .tooltip {
   position: fixed;
   z-index: 60;

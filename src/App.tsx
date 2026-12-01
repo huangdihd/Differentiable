@@ -121,6 +121,7 @@ import {
 import './ui/theme.css';
 import { MusicToggle } from './ui/MusicToggle';
 import { SfxToggle } from './ui/SfxToggle';
+import { ReportProblemButton, reportingEnabled } from './ui/ReportProblem';
 import { sfx, type SfxName } from './audio/sfx';
 import { MathText } from './ui/MathText';
 import { TemporalBenchmarkEvidence } from './ui/TemporalBenchmarkEvidence';
@@ -350,6 +351,13 @@ export default function App() {
         >
           {t(`backend.${backend}`)}
         </span>
+        {reportingEnabled() && (
+          <ReportProblemButton
+            t={t}
+            backend={backend}
+            level={entry ? { id: entry.level.id, code: entry.code } : undefined}
+          />
+        )}
         <SfxToggle t={t} />
         <MusicToggle t={t} chapter={entry?.chapter ?? 0} />
         <select
